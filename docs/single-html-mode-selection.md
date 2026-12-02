@@ -1,6 +1,6 @@
 # Single-HTML Mode Selection
 
-Use this document whenever the user asks for 单 HTML, iframe embedding, 百宝箱 delivery, a URL wrapper, or `dist/index.single.html`.
+Use this document whenever the user asks for 单 HTML, iframe embedding, 百宝箱 delivery, a URL wrapper, or `delivery/index.single.html`.
 
 ## First classify the source
 
@@ -51,9 +51,9 @@ Then recommend one. Ask the user to choose only when the visual structure materi
 
 ## Output contract
 
-- Default file: `dist/index.single.html`.
-- The final `dist/` folder contains only the requested deliverable unless the user explicitly asks for reports/assets.
-- Never place source templates, secrets, debug logs, or raw generated assets in `dist/`.
+- Default file in the project root: `delivery/index.single.html`.
+- The final `delivery/` folder contains only the requested deliverable unless the user explicitly asks for reports/assets.
+- Never place source templates, secrets, debug logs, or raw generated assets in `delivery/`.
 - Report one status:
   - `self-contained`;
   - `single-file-network-dependent`;

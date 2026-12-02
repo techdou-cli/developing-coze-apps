@@ -120,7 +120,7 @@ Prefer staged prompts. Fill placeholders before use.
 Use only when the user needs one HTML file or an iframe-compatible teaching container.
 
 ```text
-现在为当前项目设计单 HTML 交付物，默认输出 dist/index.single.html。
+现在为当前项目设计单 HTML 交付物，默认输出 delivery/index.single.html。
 
 先判断：
 - 当前项目是已部署 URL、静态/Vite 项目，还是依赖 Next.js API、数据库、鉴权、对象存储和服务端模型调用的全栈项目？
@@ -142,7 +142,7 @@ Use only when the user needs one HTML file or an iframe-compatible teaching cont
 - 离线单 HTML 必须把最终图片内嵌为 data URI；不要把临时 signed URL 当作长期资源。
 
 构建完成后：
-1. 输出 dist/index.single.html
+1. 默认输出 delivery/index.single.html，除非用户指定其他路径
 2. 检查本地相对资源引用是否清零
 3. 检查密钥泄露、viewport、移动端布局和文件大小
 4. iframe 模式说明 X-Frame-Options、CSP frame-ancestors、登录 Cookie、HTTPS 和麦克风/摄像头权限仍需浏览器实测

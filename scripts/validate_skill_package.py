@@ -119,7 +119,7 @@ def main() -> int:
             "Do not use this skill",
             "Mandatory environment gate",
             "Production deployment workflow",
-            "dist/index.single.html",
+            "delivery/index.single.html",
             "Single-HTML / iframe workflow",
             "Read only what the task needs",
         ]:

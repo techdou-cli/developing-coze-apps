@@ -219,21 +219,34 @@ def audit_file(path: Path, root: Path, findings: list[Finding], strict: bool) ->
 
 
 def audit_single_html_output(root: Path, findings: list[Finding]) -> None:
-    target = root / "dist" / "index.single.html"
+    try:
+        if __package__:
+            from .single_html_tool import DEFAULT_OUT, validate_single_html
+        else:
+            from single_html_tool import DEFAULT_OUT, validate_single_html
+    except Exception as exc:
+        findings.append(Finding(
+            "P1", "delivery/index.single.html",
+            f"Could not import single-HTML validation: {exc}",
+            "Confirm that `scripts/single_html_tool.py` is in the same directory as the audit script.",
+        ))
+        return
+
+    target = root / DEFAULT_OUT
     if not target.exists():
         return
+    output_path = DEFAULT_OUT.as_posix()
     try:
-        from single_html_tool import validate_single_html
         result = validate_single_html(target)
     except Exception as exc:
-        findings.append(Finding("P1", "dist/index.single.html", f"Could not run single-HTML validation: {exc}", "Run `python scripts/single_html_tool.py validate dist/index.single.html --format md`."))
+        findings.append(Finding("P1", output_path, f"Could not run single-HTML validation: {exc}", f"Run `python scripts/single_html_tool.py validate {output_path} --format md`."))
         return
     for item in result.get("findings", []):
         level = item.get("level", "P2")
         if level not in {"P0", "P1", "P2", "INFO"}:
             level = "P2"
-        findings.append(Finding(level, "dist/index.single.html", item.get("issue", "Single-HTML validation finding"), item.get("suggestion", "Review the generated file.")))
-    findings.append(Finding("INFO", "dist/index.single.html", f"Single-HTML status: {result.get('status')}; size={result.get('size_bytes', 0)} bytes.", "For iframe wrappers, still test frame headers, cookies, and browser permissions at runtime."))
+        findings.append(Finding(level, output_path, item.get("issue", "Single-HTML validation finding"), item.get("suggestion", "Review the generated file.")))
+    findings.append(Finding("INFO", output_path, f"Single-HTML status: {result.get('status')}; size={result.get('size_bytes', 0)} bytes.", "For iframe wrappers, still test frame headers, cookies, and browser permissions at runtime."))
 
 def audit_supabase_consistency(root: Path, findings: list[Finding]) -> None:
     """Check that terminal env vars and deployed /api/supabase-config point to the same Supabase instance.

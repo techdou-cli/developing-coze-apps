@@ -24,8 +24,8 @@ TEMPLATES = [
 ]
 
 
-def run(*args: str, expect: int = 0) -> subprocess.CompletedProcess[str]:
-    cp = subprocess.run([sys.executable, str(TOOL), *args], text=True, capture_output=True)
+def run(*args: str, expect: int = 0, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
+    cp = subprocess.run([sys.executable, str(TOOL), *args], text=True, capture_output=True, cwd=cwd)
     if cp.returncode != expect:
         raise AssertionError(
             f"command failed ({cp.returncode} != {expect}): {' '.join(args)}\nSTDOUT:\n{cp.stdout}\nSTDERR:\n{cp.stderr}"
@@ -75,6 +75,23 @@ def main() -> int:
         body = bundled.read_text(encoding="utf-8")
         assert "data:image/png;base64" in body
         assert "data-inlined-from" in body
+
+        # Both generators resolve default and explicit output paths against the working directory.
+        for args in (
+            ("render", "--template", "app-shell-iframe", "--config", str(EXAMPLES / "app-shell-iframe.json")),
+            ("bundle-static", "--input-dir", str(static)),
+        ):
+            default_cwd = tmp / f"{args[0]}-default"
+            default_cwd.mkdir()
+            run(*args, cwd=default_cwd)
+            assert (default_cwd / "delivery/index.single.html").is_file()
+            assert not (default_cwd / "dist/index.single.html").exists()
+
+            custom_cwd = tmp / f"{args[0]}-custom"
+            custom_cwd.mkdir()
+            run(*args, "--out", "custom/result.html", cwd=custom_cwd)
+            assert (custom_cwd / "custom/result.html").is_file()
+            assert not (custom_cwd / "delivery/index.single.html").exists()
 
         # Relative ESM imports must fail closed.
         modules = tmp / "modules"

@@ -103,7 +103,7 @@ Key checks:
 source classification
   -> choose iframe wrapper / static bundle / editorial template
   -> generate or collect assets
-  -> render dist/index.single.html
+  -> render delivery/index.single.html
   -> validate single-file status and frame/security assumptions
 ```
 

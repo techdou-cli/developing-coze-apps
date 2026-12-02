@@ -31,7 +31,7 @@ from urllib.parse import urlparse, unquote
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_DIR = ROOT / "templates" / "single-html"
 CATALOG_PATH = TEMPLATE_DIR / "catalog.json"
-DEFAULT_OUT = Path("dist/index.single.html")
+DEFAULT_OUT = Path("delivery/index.single.html")
 
 Severity = Literal["P0", "P1", "P2", "INFO"]
 

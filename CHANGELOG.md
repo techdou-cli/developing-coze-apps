@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 - 2026-12-02
+
+### Changed
+
+- **破坏性变更**：单 HTML 默认交付路径改为项目根的 `delivery/index.single.html`，与框架构建目录 `dist/` 分开，并与同仓库的 `html-asset-toolkit` 统一。
+- 同步更新生成工具、项目审计、包校验、根目录忽略规则，以及文档、模板目录、示例和评测；补充默认路径与显式覆盖的回归测试。Vite 仍构建到 `dist/`。
+- 需要沿用旧路径时，可在 `render` 或 `bundle-static` 中显式传入 `--out dist/index.single.html`。
+- 旧位置的交付件不会自动迁移；如需让项目审计检查现有交付件，请手动移到新默认位置。
+
 ## 0.4.2 - 2026-10-28
 
 ### Changed

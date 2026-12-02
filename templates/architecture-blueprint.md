@@ -153,7 +153,7 @@ Use `templates/production-handoff.md` for the final record.
 
 - Source type: deployed URL / Vite-static / native-static / full-stack / content-only
 - Selected template/mode:
-- Output path: `dist/index.single.html`
+- Default output path: `delivery/index.single.html`
 - Delivery status: self-contained / single-file-network-dependent / iframe-wrapper
 - Image source: Coze built-in image integration / user-selected image skill / supplied assets
 - iframe permissions required:

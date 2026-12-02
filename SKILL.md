@@ -19,7 +19,7 @@ Turn a Coze requirement into a scoped architecture, correct resource-routing pla
 - Deciding whether logic belongs in Coze Coding, ordinary Coze Agent, Workflow, Plugin, Skill, backend code, database, object storage, or knowledge/RAG.
 - Designing and reviewing separate DEV and PROD databases, auth, object storage, secrets, domains, migrations, seeds, and bootstrap flows.
 - Reviewing an existing Coze project for resource misuse, security, quotas, deployment, environment leakage, and production readiness.
-- Packaging a deployed URL or static web project as `dist/index.single.html` for iframe embedding.
+- Packaging a deployed URL or static web project as `delivery/index.single.html` for iframe embedding.
 
 ## Do not use this skill for
 
@@ -123,7 +123,7 @@ Read `docs/auth-bootstrap-patterns.md` when the application needs a first admini
 
 ## Single-HTML / iframe workflow
 
-Trigger this workflow when the user mentions 单 HTML, single HTML, iframe, 百宝箱, 外部应用嵌入, URL 全屏展示, 图文页, or `dist/index.single.html`.
+Trigger this workflow when the user mentions 单 HTML, single HTML, iframe, 百宝箱, 外部应用嵌入, URL 全屏展示, 图文页, or `delivery/index.single.html`.
 
 1. Read `docs/single-html-mode-selection.md` and `templates/single-html/catalog.md`.
 2. Inspect the source:
@@ -134,7 +134,7 @@ Trigger this workflow when the user mentions 单 HTML, single HTML, iframe, 百�
 3. Present the best 3 options with fit, dependency, limitation, and recommendation unless the user already specified the mode.
 4. Generate images through the current Coze Coding built-in image-generation integration by default. Do not hard-code a model ID unless verified in the current environment.
 5. Generate/package HTML with `scripts/single_html_tool.py`.
-6. Write `dist/index.single.html` unless another path was requested.
+6. Write `delivery/index.single.html` in the project root unless another path was requested.
 7. Validate self-contained/network-dependent/iframe-wrapper status and iframe/security constraints.
 
 ## Read only what the task needs

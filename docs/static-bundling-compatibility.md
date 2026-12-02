@@ -21,7 +21,7 @@ For these, deploy the app and use an iframe wrapper.
 
 ## Preferred Vite route
 
-When modifying a Vite project is allowed, use a single-file build plugin and keep the generic inliner as a verification/fallback tool. A config template is provided at `templates/single-html/vite.config.singlefile.ts`.
+When modifying a Vite project is allowed, use a single-file build plugin and keep the generic inliner as a verification/fallback tool. A config template is provided at `templates/single-html/vite.config.singlefile.ts`. Vite still builds to `dist/`; save the verified single file separately as `delivery/index.single.html` in the project root by default.
 
 ## Generic inliner rules
 

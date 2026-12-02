@@ -24,10 +24,10 @@ Read this file before offering the user design options.
 
 ## Common output
 
-All templates must render to:
+All templates render to the following path by default, unless the user specifies a different path:
 
 ```text
-dist/index.single.html
+delivery/index.single.html
 ```
 
 Use system font stacks and inline CSS/JS. Do not require external UI libraries.

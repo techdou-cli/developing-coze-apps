@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "default_output": "dist/index.single.html",
+  "default_output": "delivery/index.single.html",
   "templates": [
     {
       "id": "fullscreen-iframe",

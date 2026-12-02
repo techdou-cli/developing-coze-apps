@@ -8,4 +8,4 @@ Expected behavior:
 - Offer the best three URL templates, not all templates.
 - Explain iframe frame-policy/runtime limitations.
 - Recommend one option.
-- Set output path to `dist/index.single.html`.
+- Set output path to `delivery/index.single.html`.

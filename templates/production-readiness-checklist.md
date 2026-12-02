@@ -93,7 +93,7 @@ python scripts/check_supabase_consistency.py
 
 ## Single-HTML / iframe handoff
 
-- [ ] Output is exactly `dist/index.single.html` unless another path was requested.
+- [ ] Output is exactly `delivery/index.single.html` unless another path was requested.
 - [ ] The chosen mode matches the source: static bundle, editorial template, or deployed URL wrapper.
 - [ ] No server-side capability is falsely represented as embedded in the HTML.
 - [ ] No unresolved local `src`, `href`, `poster`, CSS `url(...)`, or JavaScript imports remain for self-contained mode.
@@ -104,5 +104,5 @@ python scripts/check_supabase_consistency.py
 - [ ] Mobile viewport, scrolling, full-screen sizing, fallback/open-new-window behavior, and accessibility titles/alt text are verified.
 
 ```bash
-python scripts/single_html_tool.py validate dist/index.single.html --format md
+python scripts/single_html_tool.py validate delivery/index.single.html --format md
 ```

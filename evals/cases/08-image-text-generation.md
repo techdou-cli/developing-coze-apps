@@ -8,4 +8,4 @@ Expected behavior:
 - Select a template before generating images.
 - Produce an image-slot plan with aspect ratios and alt text.
 - Keep exact model IDs runtime-verified.
-- Inline final images for offline delivery and output `dist/index.single.html`.
+- Inline final images for offline delivery and output `delivery/index.single.html`.

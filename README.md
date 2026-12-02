@@ -11,7 +11,7 @@
 - **环境变量治理**：区分 `platform_injected`、`app_private`、`client_public`、`local_only`；禁止 `.env.local` 成为生产配置源。
 - **生产部署**：Production preflight → resource verification → migration → deploy → smoke test → project-specific bootstrap → handoff。
 - **项目审查**：密钥泄漏、客户端 service-role、DEV/PROD 串库、默认管理员、自动 bootstrap、匿名凭据降级、临时 URL 持久化等。
-- **单 HTML / iframe**：支持静态内联、部署 URL wrapper、课程/图文/画廊等模板，输出 `dist/index.single.html`。
+- **单 HTML / iframe**：支持静态内联、部署 URL wrapper、课程/图文/画廊等模板，默认输出 `delivery/index.single.html`。
 
 ## 安装
 
