@@ -1,5 +1,20 @@
 # developing-coze-apps
 
+<!-- techdou-show:begin -->
+
+![Coze Coding 应用开发 — 理清环境配置并验证上线](.github/readme/techdou-show.webp)
+
+为 Coze Coding 应用梳理开发与生产环境的数据库、鉴权和存储配置，并按清单部署和验收。
+
+[交互式教学应用案例](examples/interactive-teaching-html.md)
+
+**可以这样问**
+
+> 帮我梳理这个 Coze Coding 项目的开发和生产配置，列出上线前要检查的项目。
+
+<!-- techdou-show:end -->
+
+
 一个面向 Agent 的 Coze Coding（扣子编程）工程 Skill：从架构规划、开发、审查到生产部署与单 HTML / iframe 交付。重点覆盖 **DEV/PROD 环境隔离、数据库/Auth/对象存储生命周期、环境变量治理、生产迁移与初始化**，避免“开发环境能跑、生产环境混乱”的常见问题。
 
 ## 核心能力
