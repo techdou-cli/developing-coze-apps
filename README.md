@@ -1,5 +1,20 @@
 # developing-coze-apps
 
+<!-- techdou-show:begin -->
+
+![Coze Coding 应用开发 — 理清环境配置并验证上线](.github/readme/techdou-show.webp)
+
+为 Coze Coding 应用梳理开发与生产环境的数据库、鉴权和存储配置，并按清单部署和验收。
+
+[交互式教学应用案例](examples/interactive-teaching-html.md)
+
+**可以这样问**
+
+> 帮我梳理这个 Coze Coding 项目的开发和生产配置，列出上线前要检查的项目。
+
+<!-- techdou-show:end -->
+
+
 一个面向 Agent 的 Coze Coding（扣子编程）工程 Skill：从架构规划、开发、审查到生产部署与单 HTML / iframe 交付。重点覆盖 **DEV/PROD 环境隔离、数据库/Auth/对象存储生命周期、环境变量治理、生产迁移与初始化**，避免“开发环境能跑、生产环境混乱”的常见问题。
 
 ## 核心能力
@@ -26,7 +41,7 @@
 或：
 
 ```bash
-git clone https://github.com/techdou/developing-coze-apps.git ~/.agents/skills/developing-coze-apps
+git clone https://github.com/techdou-cli/developing-coze-apps.git ~/.agents/skills/developing-coze-apps
 ```
 
 ## 推荐使用方式
@@ -120,6 +135,10 @@ developing-coze-apps/
 ├── examples/
 └── reference/          # 可发布的 Coze 开发/生产参考资料
 ```
+
+## 本地文件与发布范围
+
+仓库包含 Skill 入口、操作说明、模板、示例和校验脚本。项目的生产凭证、私有环境配置、内部设计稿、开发状态和交付产物保存在本机。示例配置仅使用占位值，项目私有资料可放在 `docs/internal/` 或 `docs-private/`。
 
 ## 工程原则
 

@@ -1,136 +1,111 @@
-# ============================================================
-# 1) 秘钥与隐私信息 —— 绝不入库（重要）
-# ============================================================
+# docs/ 收录随 Skill 发布的操作说明。内部资料放入 docs/internal/ 或 docs-private/。
+
+# 1. 私密信息与凭证
 .env
 .env.*
 *.env
 !.env.example
-secrets/
+!*.env.example
 *.pem
 *.key
 *.p12
+*.pfx
+*.jks
+*.secret
+*.token
 *_rsa
+id_rsa
+id_ed25519
+_htpasswd
+.npmrc
+.pypirc
+.netrc
+secrets/
 credentials*.json
 *service-account*.json
+*secret*.json
+*token*.json
+*cookies*.json
+*cookie*.txt
+auth-state*.json
 .mcp.json
 mcp.json
+secrets*
+credentials*
 
-# ============================================================
-# 2) 开发软件配置目录 —— 本地 IDE / Agent 配置不上传
-# ============================================================
-.claude/
-.zcode/
-.cursor/
-.vscode/
+# 2. 本地 IDE、Agent 配置与指令
 .idea/
+.vscode/
+.claude/
+.claude.json
+.codex/
+.cursor/
+.gemini/
+.zcode/
+.pi/
 .windsurf/
 .qoder/
 .trae/
 .augment/
 .agents/
-.codex/
+.roo/
+.aider*
+.continue/
 continue/
 .devcontainer/
-
-# Agent 本地指令文件（含个人工作流偏好，防泄漏）
+.aws/
+.ssh/
+.obsidian/
 AGENTS.md
 CLAUDE.md
 GEMINI.md
 
-# ============================================================
-# 3) 内部文档与开发状态 —— 不纳入版本控制，防内部信息外泄
-#    （注意：docs/ 是 skill 功能文档，随包发布，勿加入此处）
-# ============================================================
-dev/
+# 3. 内部文档、运行状态与归档
 internal/
-notes/
+private/
+dev/
 devlog/
+dev-notes/
 docs-private/
-.obsidian/
-DEVLOG*.md
-NOTES.md
-TODO.md
+drafts/
+notes/
+archive/
+.archive/
+state/
+.research/
+*-internal.md
 *-private.md
 *.draft.md
 *.local.md
+*.wip.md
+INTERNAL_*
+DEVLOG*.md
+NOTES.md
+TODO.md
+STATUS.md
+PLAN*.md
+*.bak
+*.bak-*
 
-# ============================================================
-# 4) 运行产物与缓存
-# ============================================================
-# 根目录构建产物和交付件默认忽略；交付目录规则不影响嵌套示例。
-/dist/
-/delivery/
+# 4. 依赖、构建产物、缓存与临时文件
+node_modules/
+dist/
 build/
 out/
-*.log
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.venv/
-venv/
-node_modules/
-
-# ============================================================
-# 5) 系统杂项
-# ============================================================
-.DS_Store
-Thumbs.db
-desktop.ini
-*.swp
-
-# ── 2026-10-27 统一范式补全（与 techdou 仓 .gitignore 标准对齐）──
-
-# ── 私密信息与密钥：绝不入库 ──
-*.pfx
-secrets*
-credentials*
-*.token
-_htpasswd
-
-
-# ── 开发软件配置目录：本地工具状态不上传 ──
-.claude.json
-.gemini/
-.roo/
-.aider*
-.aws/
-.ssh/
-
-
-# ── 内部文档与开发状态：不入版本控制，避免泄漏 ──
-# README.md / CHANGELOG.md / SKILL.md / references/ / evals/ 是仓库正式内容，保持跟踪
-drafts/
-private/
-dev-notes/
-.archive/
-.research/
-*.wip.md
-DEVLOG.md
-STATUS.md
-
-
-# ── Node 前端产物 ──
-dist/
 .next/
 .nuxt/
 *.tsbuildinfo
-
-
-# ── 系统与临时文件 ──
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+*.log
 *.tmp
+*.swp
 *~
-
-# ── 私密信息与 API 密钥 ──
-*secret*.json
-*token*.json
-*cookies*.json
-
-# ── 本地工具与构建缓存 ──
-.pi/
-*.pyc
-
-# ── 内部文档与开发状态 ──
-*.bak
-*.bak-*
-archive/
-state/
+.DS_Store
+Thumbs.db
+desktop.ini
+/delivery/
